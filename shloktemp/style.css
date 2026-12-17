@@ -1,0 +1,207 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --card-bg: #ffffff;
+  --text-color: #2d3748;
+  --subtext-color: #718096;
+  --accent-color: #667eea;
+  --accent-hover: #5a67d8;
+  --item-bg: #f7fafc;
+  --border-color: #e2e8f0;
+}
+
+body.dark-mode {
+  --bg-gradient: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  --card-bg: #1e2430;
+  --text-color: #f7fafc;
+  --subtext-color: #a0aec0;
+  --accent-color: #7f9cf5;
+  --accent-hover: #667eea;
+  --item-bg: #2a3241;
+  --border-color: #3a4454;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  transition: background 0.4s ease;
+}
+
+/* Main Card */
+.card {
+  background-color: var(--card-bg);
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Top Banner Image */
+.banner {
+  position: relative;
+  height: 140px;
+  width: 100%;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.theme-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.theme-btn:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Profile Section */
+.profile-section {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  margin-top: -32px;
+  position: relative;
+  z-index: 2;
+  gap: 14px;
+}
+
+.avatar {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--card-bg);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: border-color 0.3s ease;
+}
+
+.header-text {
+  padding-top: 32px;
+}
+
+.header-text h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.header-text p {
+  font-size: 0.85rem;
+  color: var(--subtext-color);
+}
+
+/* Content & Input */
+.content {
+  padding: 24px;
+}
+
+.input-group {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background-color: var(--item-bg);
+  color: var(--text-color);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+  border-color: var(--accent-color);
+}
+
+#addBtn {
+  background-color: var(--accent-color);
+  color: #fff;
+  border: none;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+#addBtn:hover {
+  background-color: var(--accent-hover);
+}
+
+#addBtn:active {
+  transform: scale(0.96);
+}
+
+/* Task List */
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background-color: var(--item-bg);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+}
+
+li:hover {
+  transform: translateX(4px);
+}
+
+li.completed span {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.delete-btn {
+  background: transparent;
+  color: #e53e3e;
+  border: none;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+  background-color: rgba(229, 62, 62, 0.15);
+}

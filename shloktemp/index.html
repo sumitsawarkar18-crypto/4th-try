@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Focus Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="card">
+    <!-- Top Banner Image -->
+    <div class="banner">
+      <img src="/images/banner.avif" alt="Scenic Mountain Banner">
+      <button id="themeToggle" class="theme-btn">🌙 Dark</button>
+    </div>
+
+    <!-- Profile Avatar & Header -->
+    <div class="profile-section">
+      <img src="/images/photo.avif" alt="User Avatar" class="avatar">
+      <div class="header-text">
+        <h1>Daily Focus</h1>
+        <p id="taskCounter">1 task remaining</p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <div class="input-group">
+        <input type="text" id="taskInput" placeholder="What is your next goal?">
+        <button id="addBtn">Add</button>
+      </div>
+
+      <ul id="taskList">
+        <li onclick="toggleComplete(this)">
+          <span>✨ Design a modern web page</span>
+          <button class="delete-btn" onclick="removeTask(event, this)">✕</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
